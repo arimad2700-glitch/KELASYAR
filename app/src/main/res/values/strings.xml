@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">کلاس‌یار</string>
+    <string name="app_subtitle">همیار معلم کلاس ابتدایی و ارتباط با والدین</string>
+    <string name="sign_in_with_google">ورود با حساب گوگل</string>
+    <string name="sign_out">خروج از حساب</string>
+    <string name="teacher_mode">پنل معلم</string>
+    <string name="parent_mode">نمای والدین</string>
+    <string name="nav_home">خانه</string>
+    <string name="nav_students">دانش‌آموزان</string>
+    <string name="nav_classwork">حضور و تکالیف</string>
+    <string name="nav_evaluations">ارزشیابی و کارنامه</string>
+    <string name="nav_messages">پیام‌ها</string>
+    <string name="copy_parent_link">کپی لینک اختصاصی</string>
+    <string name="share_parent_link">اشتراک‌گذاری لینک</string>
+    <string name="preview_parent_view">مشاهده با چشم والدین</string>
+    <string name="issue_report_card">صدور کارنامه ماهانه</string>
+    <string name="seed_demo_class">ایجاد کلاس نمونه آزمایشی</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "کلاس‌یار",
+  "description": "اپلیکیشن مدیریت کلاس ابتدایی، ارزشیابی توصیفی، کارنامه ماهانه و پنل اختصاصی والدین",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

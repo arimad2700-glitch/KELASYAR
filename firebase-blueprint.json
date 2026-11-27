@@ -1,0 +1,251 @@
+{
+  "entities": {
+    "SchoolClass": {
+      "title": "SchoolClass",
+      "description": "Elementary school class owned by a teacher.",
+      "type": "object",
+      "properties": {
+        "teacherUid": { "type": "string" },
+        "name": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "gradeLevel": { "type": "string" },
+        "subjects": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["teacherUid", "name", "schoolName", "gradeLevel", "subjects", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Elementary student enrolled in a teacher's class with a unique parentToken.",
+      "type": "object",
+      "properties": {
+        "teacherUid": { "type": "string" },
+        "classId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "parentName": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "avatarColorHex": { "type": "string" },
+        "parentToken": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherUid", "classId", "fullName", "parentName", "studentCode", "avatarColorHex", "parentToken", "createdAt", "updatedAt"]
+    },
+    "Homework": {
+      "title": "Homework",
+      "description": "Classroom homework assignment per subject.",
+      "type": "object",
+      "properties": {
+        "teacherUid": { "type": "string" },
+        "classId": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "dueDateJalali": { "type": "string" },
+        "forToday": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherUid", "classId", "subject", "title", "description", "dueDateJalali", "forToday", "createdAt", "updatedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Scheduled exam date and syllabus topics.",
+      "type": "object",
+      "properties": {
+        "teacherUid": { "type": "string" },
+        "classId": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "examDateJalali": { "type": "string" },
+        "topics": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherUid", "classId", "subject", "title", "examDateJalali", "topics", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance entry for a student.",
+      "type": "object",
+      "properties": {
+        "teacherUid": { "type": "string" },
+        "classId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "dateJalali": { "type": "string" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "EXCUSED"] },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherUid", "classId", "studentId", "studentName", "dateJalali", "status", "note", "createdAt", "updatedAt"]
+    },
+    "DescriptiveEvaluation": {
+      "title": "DescriptiveEvaluation",
+      "description": "Per-subject descriptive evaluation for an elementary student.",
+      "type": "object",
+      "properties": {
+        "teacherUid": { "type": "string" },
+        "classId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "subject": { "type": "string" },
+        "monthName": { "type": "string" },
+        "level": { "type": "string", "enum": ["VERY_GOOD", "GOOD", "ACCEPTABLE", "NEEDS_EFFORT"] },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherUid", "classId", "studentId", "studentName", "subject", "monthName", "level", "comment", "createdAt", "updatedAt"]
+    },
+    "MonthlyReportCard": {
+      "title": "MonthlyReportCard",
+      "description": "Issued monthly descriptive report card for a student.",
+      "type": "object",
+      "properties": {
+        "teacherUid": { "type": "string" },
+        "classId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "monthName": { "type": "string" },
+        "overallLevel": { "type": "string", "enum": ["VERY_GOOD", "GOOD", "ACCEPTABLE", "NEEDS_EFFORT"] },
+        "teacherSummary": { "type": "string" },
+        "presentCount": { "type": "integer" },
+        "absentCount": { "type": "integer" },
+        "excusedCount": { "type": "integer" },
+        "subjectCount": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherUid", "classId", "studentId", "studentName", "monthName", "overallLevel", "teacherSummary", "presentCount", "absentCount", "excusedCount", "subjectCount", "published", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Class-wide announcement from teacher.",
+      "type": "object",
+      "properties": {
+        "teacherUid": { "type": "string" },
+        "classId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "dateJalali": { "type": "string" },
+        "important": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherUid", "classId", "title", "body", "dateJalali", "important", "createdAt", "updatedAt"]
+    },
+    "ParentMessage": {
+      "title": "ParentMessage",
+      "description": "Direct teacher message for a specific student's parents.",
+      "type": "object",
+      "properties": {
+        "teacherUid": { "type": "string" },
+        "classId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "senderName": { "type": "string" },
+        "body": { "type": "string" },
+        "dateJalali": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherUid", "classId", "studentId", "studentName", "senderName", "body", "dateJalali", "createdAt", "updatedAt"]
+    },
+    "ParentPortal": {
+      "title": "ParentPortal",
+      "description": "Token-keyed parent portal header metadata for a single child.",
+      "type": "object",
+      "properties": {
+        "teacherUid": { "type": "string" },
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "gradeLevel": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "parentName": { "type": "string" },
+        "parentToken": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherUid", "classId", "className", "schoolName", "gradeLevel", "studentId", "studentName", "parentName", "parentToken", "teacherName", "createdAt", "updatedAt"]
+    },
+    "PortalRecord": {
+      "title": "PortalRecord",
+      "description": "Child-scoped record visible via dedicated parent portal link.",
+      "type": "object",
+      "properties": {
+        "teacherUid": { "type": "string" },
+        "parentToken": { "type": "string" },
+        "classId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "recordType": { "type": "string", "enum": ["HOMEWORK", "EXAM", "ATTENDANCE", "EVALUATION", "REPORT_CARD", "ANNOUNCEMENT", "MESSAGE"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "body": { "type": "string" },
+        "badge": { "type": "string" },
+        "dateJalali": { "type": "string" },
+        "monthName": { "type": "string" },
+        "forToday": { "type": "boolean" },
+        "important": { "type": "boolean" },
+        "presentCount": { "type": "integer" },
+        "absentCount": { "type": "integer" },
+        "excusedCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherUid", "parentToken", "classId", "studentId", "recordType", "title", "subtitle", "body", "badge", "dateJalali", "monthName", "forToday", "important", "presentCount", "absentCount", "excusedCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/classes/{classId}": {
+      "schema": { "$ref": "#/entities/SchoolClass" },
+      "description": "Classes managed by the authenticated teacher."
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Students managed by the authenticated teacher."
+    },
+    "/users/{userId}/homework/{homeworkId}": {
+      "schema": { "$ref": "#/entities/Homework" },
+      "description": "Homework assignments created by the teacher."
+    },
+    "/users/{userId}/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Exam schedules created by the teacher."
+    },
+    "/users/{userId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily student attendance records."
+    },
+    "/users/{userId}/evaluations/{evaluationId}": {
+      "schema": { "$ref": "#/entities/DescriptiveEvaluation" },
+      "description": "Per-subject descriptive evaluations."
+    },
+    "/users/{userId}/reportCards/{reportCardId}": {
+      "schema": { "$ref": "#/entities/MonthlyReportCard" },
+      "description": "Monthly descriptive report cards."
+    },
+    "/users/{userId}/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Class announcements."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ParentMessage" },
+      "description": "Direct teacher messages to parents."
+    },
+    "/parentPortals/{parentToken}": {
+      "schema": { "$ref": "#/entities/ParentPortal" },
+      "description": "Token-gated parent portal header for a single student."
+    },
+    "/parentPortals/{parentToken}/records/{recordId}": {
+      "schema": { "$ref": "#/entities/PortalRecord" },
+      "description": "Child-scoped records accessible via parentToken."
+    }
+  }
+}
